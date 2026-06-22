@@ -1,0 +1,7 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Productapi,com.example.Productapi.controller,ProductController,49,6,2,0,12,3,6,1,5,1
+Productapi,com.example.Productapi,ProductapiApplication,5,3,0,0,2,1,1,1,1,1
+Productapi,com.example.Productapi.model,Product,12,31,0,0,5,13,1,9,1,9
+Productapi,com.example.Productapi.service,ProductService,0,190,0,4,0,47,0,12,0,10
+Productapi,com.example.Productapi.dto,ProductDTO,3,28,0,0,1,12,1,8,1,8
+Productapi,com.example.Productapi.exception,GlobalExceptionHandler,28,3,0,0,7,1,2,1,2,1

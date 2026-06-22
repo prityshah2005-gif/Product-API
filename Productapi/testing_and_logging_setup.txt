@@ -1,0 +1,28 @@
+# Testing and Logging Implementation Details
+
+## Logging Setup
+1. Created `src/main/resources/logback-spring.xml` to configure Logback.
+2. Logs are written to both the Console and a file located at `logs/application.log`.
+3. The log file automatically rolls over daily and keeps 30 days of history.
+4. Integrated SLF4J `Logger` into `ProductService.java` with INFO, DEBUG, and WARN level logs for all CRUD operations.
+
+## Unit Testing Setup
+1. Created `src/test/java/com/example/Productapi/service/ProductServiceTest.java`.
+2. Used JUnit 5 and Mockito (`@ExtendWith(MockitoExtension.class)`).
+3. Mocked `ProductRepository` to test `ProductService` in isolation.
+4. Covered positive and negative scenarios (e.g., getting an existing product vs. non-existing product).
+5. Added `jacoco-maven-plugin` to `pom.xml` to generate code coverage reports.
+
+## How to Run Tests and View Coverage
+1. Open your terminal in the project root (`C:/Users/Anand/Documents/Productapi`).
+2. Run the following command:
+   `./mvnw clean test`
+3. To view the HTML coverage report, open this file in your web browser:
+   `target/site/jacoco/index.html`
+
+## How to View Logs
+1. Start your Spring Boot application.
+2. Hit the API endpoints using Postman.
+3. Look at the newly created `logs/application.log` file in your project directory to see events like:
+   - `INFO com.example.Productapi.service.ProductService - Fetching all products`
+   - `DEBUG com.example.Productapi.service.ProductService - Found 5 products`

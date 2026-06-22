@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Productapi</a> &gt; <a href="index.source.html" class="el_package">com.example.Productapi.service</a> &gt; <span class="el_source">ProductService.java</span></div><h1>ProductService.java</h1><pre class="source lang-java linenums">package com.example.Productapi.service;
+
+import com.example.Productapi.dto.ProductDTO;
+import com.example.Productapi.model.Product;
+import com.example.Productapi.repository.ProductRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class ProductService {
+
+<span class="fc" id="L18">    private static final Logger logger = LoggerFactory.getLogger(ProductService.class);</span>
+    private final ProductRepository productRepository;
+
+    @Autowired
+<span class="fc" id="L22">    public ProductService(ProductRepository productRepository) {</span>
+<span class="fc" id="L23">        this.productRepository = productRepository;</span>
+<span class="fc" id="L24">    }</span>
+
+    public List&lt;ProductDTO&gt; getAllProducts() {
+<span class="fc" id="L27">        logger.info(&quot;Fetching all products&quot;);</span>
+<span class="fc" id="L28">        List&lt;Product&gt; products = productRepository.findAll();</span>
+<span class="fc" id="L29">        logger.debug(&quot;Found {} products&quot;, products.size());</span>
+<span class="fc" id="L30">        return products.stream()</span>
+<span class="fc" id="L31">                .map(this::convertToDTO)</span>
+<span class="fc" id="L32">                .collect(Collectors.toList());</span>
+    }
+
+    public Optional&lt;ProductDTO&gt; getProductById(Long id) {
+<span class="fc" id="L36">        logger.info(&quot;Fetching product with id: {}&quot;, id);</span>
+<span class="fc" id="L37">        Optional&lt;Product&gt; product = productRepository.findById(id);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (product.isPresent()) {</span>
+<span class="fc" id="L39">            logger.debug(&quot;Found product: {}&quot;, product.get().getName());</span>
+        } else {
+<span class="fc" id="L41">            logger.warn(&quot;Product not found with id: {}&quot;, id);</span>
+        }
+<span class="fc" id="L43">        return product.map(this::convertToDTO);</span>
+    }
+
+    public ProductDTO createProduct(ProductDTO productDTO) {
+<span class="fc" id="L47">        logger.info(&quot;Creating new product with name: {}&quot;, productDTO.getName());</span>
+<span class="fc" id="L48">        Product product = convertToEntity(productDTO);</span>
+<span class="fc" id="L49">        Product savedProduct = productRepository.save(product);</span>
+<span class="fc" id="L50">        logger.debug(&quot;Successfully created product with id: {}&quot;, savedProduct.getId());</span>
+<span class="fc" id="L51">        return convertToDTO(savedProduct);</span>
+    }
+
+    public Optional&lt;ProductDTO&gt; updateProduct(Long id, ProductDTO productDTO) {
+<span class="fc" id="L55">        logger.info(&quot;Updating product with id: {}&quot;, id);</span>
+<span class="fc" id="L56">        return productRepository.findById(id).map(existingProduct -&gt; {</span>
+<span class="fc" id="L57">            existingProduct.setName(productDTO.getName());</span>
+<span class="fc" id="L58">            existingProduct.setDescription(productDTO.getDescription());</span>
+<span class="fc" id="L59">            existingProduct.setPrice(productDTO.getPrice());</span>
+<span class="fc" id="L60">            Product updatedProduct = productRepository.save(existingProduct);</span>
+<span class="fc" id="L61">            logger.debug(&quot;Successfully updated product with id: {}&quot;, updatedProduct.getId());</span>
+<span class="fc" id="L62">            return convertToDTO(updatedProduct);</span>
+        });
+    }
+
+    public boolean deleteProduct(Long id) {
+<span class="fc" id="L67">        logger.info(&quot;Attempting to delete product with id: {}&quot;, id);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (productRepository.existsById(id)) {</span>
+<span class="fc" id="L69">            productRepository.deleteById(id);</span>
+<span class="fc" id="L70">            logger.debug(&quot;Successfully deleted product with id: {}&quot;, id);</span>
+<span class="fc" id="L71">            return true;</span>
+        }
+<span class="fc" id="L73">        logger.warn(&quot;Failed to delete product. Product not found with id: {}&quot;, id);</span>
+<span class="fc" id="L74">        return false;</span>
+    }
+
+    private ProductDTO convertToDTO(Product product) {
+<span class="fc" id="L78">        ProductDTO productDTO = new ProductDTO();</span>
+<span class="fc" id="L79">        productDTO.setId(product.getId());</span>
+<span class="fc" id="L80">        productDTO.setName(product.getName());</span>
+<span class="fc" id="L81">        productDTO.setDescription(product.getDescription());</span>
+<span class="fc" id="L82">        productDTO.setPrice(product.getPrice());</span>
+<span class="fc" id="L83">        return productDTO;</span>
+    }
+
+    private Product convertToEntity(ProductDTO productDTO) {
+<span class="fc" id="L87">        Product product = new Product();</span>
+<span class="fc" id="L88">        product.setName(productDTO.getName());</span>
+<span class="fc" id="L89">        product.setDescription(productDTO.getDescription());</span>
+<span class="fc" id="L90">        product.setPrice(productDTO.getPrice());</span>
+<span class="fc" id="L91">        return product;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

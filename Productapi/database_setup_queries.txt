@@ -1,0 +1,28 @@
+# Configuration details
+
+We have integrated Flyway for database migrations. Here are the updates made:
+
+1. Added `flyway-core` dependency in `pom.xml`.
+2. Updated `application.properties` to disable Hibernate's automatic table generation (`ddl-auto=validate`) and let Flyway manage it.
+3. Created migration files inside `src/main/resources/db/migration`:
+   - `V1__Create_product_table.sql`: Creates the `product` table.
+   - `V2__Seed_product_data.sql`: Inserts some sample data into the `product` table.
+
+## H2 Console Access
+When you start the application, you can view the database via the H2 console:
+URL: `http://localhost:8080/h2-console`
+JDBC URL: `jdbc:h2:mem:testdb`
+Username: `sa`
+Password: `<leave blank>`
+
+## Sample Queries
+Here are some sample queries you can run in the H2 console to verify the migrations:
+
+# View all products (Should return 5 seeded products)
+SELECT * FROM product;
+
+# Check the Flyway schema history table (To see which migrations were applied)
+SELECT * FROM flyway_schema_history;
+
+# Find products cheaper than $500
+SELECT * FROM product WHERE price < 500.00;

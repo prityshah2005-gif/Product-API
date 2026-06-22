@@ -1,0 +1,18 @@
+# Create a new product
+curl -X POST http://localhost:8080/api/products \
+     -H "Content-Type: application/json" \
+     -d '{"name": "MacBook Pro", "description": "M3 Max, 36GB RAM", "price": 3199.99}'
+
+# Get all products
+curl -X GET http://localhost:8080/api/products
+
+# Get a product by ID (assuming ID 1)
+curl -X GET http://localhost:8080/api/products/1
+
+# Update a product (assuming ID 1)
+curl -X PUT http://localhost:8080/api/products/1 \
+     -H "Content-Type: application/json" \
+     -d '{"name": "MacBook Pro", "description": "M3 Max, 36GB RAM, 1TB SSD", "price": 3199.99}'
+
+# Delete a product (assuming ID 1)
+curl -X DELETE http://localhost:8080/api/products/1

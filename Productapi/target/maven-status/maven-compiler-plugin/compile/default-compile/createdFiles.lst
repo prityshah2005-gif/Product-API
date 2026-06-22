@@ -1,0 +1,7 @@
+com\example\Productapi\dto\ProductDTO.class
+com\example\Productapi\controller\ProductController.class
+com\example\Productapi\repository\ProductRepository.class
+com\example\Productapi\model\Product.class
+com\example\Productapi\ProductapiApplication.class
+com\example\Productapi\exception\GlobalExceptionHandler.class
+com\example\Productapi\service\ProductService.class
